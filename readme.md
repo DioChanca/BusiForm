@@ -1,10 +1,17 @@
-# BusiForm — versão completa
+# BusiForm
 
-**Plataforma web interna para partilhar documentos e tratar pedidos de suporte numa empresa, fácil de instalar, ao estilo do WordPress.**
+**Plataforma web interna para organizar documentos, políticas, pedidos de suporte e equipamentos de uma empresa.**
 
-Os departamentos publicam documentos e informação, os colaboradores consultam o que o seu perfil permite e pedem ajuda quando precisam, tudo no mesmo sítio. O parque informático da empresa fica ligado aos pedidos de suporte.
+Os departamentos publicam informação, os colaboradores consultam os conteúdos autorizados e pedem ajuda à equipa responsável. Os tickets podem ser associados aos equipamentos registados no parque informático.
 
-> **Estado:** em desenvolvimento (projeto de portfólio). Construído com Laravel (PHP) e MySQL.
+> **Estado:** em desenvolvimento; este README descreve o produto planeado e não confirma que todas as funcionalidades já estejam implementadas. Projeto de portfólio, construído com Laravel (PHP) e MySQL.
+
+### Em resumo
+
+- **Utilizadores:** Gestor, Administrador, Editor e Consultor.
+- **Módulos:** documentos e políticas, tickets, equipamentos, memorandos, notificações e auditoria.
+- **Instalação prevista:** pacote ZIP com assistente de configuração; cada empresa tem a sua própria instalação.
+- **Tecnologias:** Laravel, PHP 8.3 ou superior e MySQL.
 
 ---
 
@@ -35,11 +42,11 @@ O BusiForm centraliza quatro coisas:
 
 Cada pessoa entra com a sua conta e só vê o que o seu perfil e departamento permitem.
 
-### Para quem é
+### Público e contexto
 
-Produto que qualquer empresa instala sozinha: descarrega o ZIP, descompacta, abre no navegador e um assistente liga à base de dados e prepara tudo (ver [Instalação](#9-instalação)). Cada empresa tem a sua própria instalação, como no WordPress; não há várias empresas na mesma instalação. O site funciona na intranet da empresa; quem precisar de aceder de fora liga-se por VPN, e cada equipamento tem de ser configurado para isso.
+O produto destina-se a empresas que alojam a sua própria instalação. A instalação por ZIP e assistente é uma meta do projeto (ver [Instalação](#9-instalação)); não há várias empresas na mesma instalação. O uso previsto é pela intranet. O acesso externo é feito por VPN, com os dispositivos configurados e registados pela empresa.
 
-O site está em português e inglês, com os textos da interface em ficheiros de tradução desde o início. Está dimensionado para centenas de utilizadores.
+A interface está planeada em português e inglês, com textos em ficheiros de tradução. A meta de capacidade é suportar centenas de contas; o desempenho ainda precisa de ser medido.
 
 ### Objetivos
 
@@ -69,7 +76,7 @@ O site está em português e inglês, com os textos da interface em ficheiros de
 | **Ramo** | Cópia de trabalho de um memorando onde cada participante deixa as suas sugestões, sem alterar o do autor. |
 | **Arquivo** | Pasta de cada departamento onde ficam os documentos substituídos ou apagados, só para consulta. |
 
-Estes quatro nomes (Gestor, Administrador, Editor, Consultor) são usados em todo o documento e no código.
+Os nomes Gestor, Administrador, Editor e Consultor são usados de forma consistente neste documento e no código.
 
 ### Gestor e administrador, em resumo
 
@@ -158,7 +165,7 @@ Os esquemas existentes detalham sobretudo autenticação, documentos, pesquisa e
 
 ![Consultar documento: sessão, acesso e pré-visualização](esquemas/06_Consultar_Documento_v2.png)
 
-*06 — Consultar documento: utilizador com sessão, pedido de consulta, verificação de acesso no servidor e pré-visualização controlada (sem download direto).*
+*06 — Consultar documento: utilizador com sessão, pedido de consulta, verificação de acesso no servidor e pré-visualização controlada. A interface não disponibiliza uma ação de transferência.*
 
 ![Criar pedido de suporte: destinatário, conteúdo, guardar, Aberto, notificar e confirmar](esquemas/07_Criar_Pedido_Suporte_v2.png)
 
@@ -180,7 +187,7 @@ Versões editáveis em `.drawio`: [Consultar Documento_v2](<esquemas/Consultar D
 | RF04 | Editar o perfil, com aprovação do Administrador | Todos |
 | RF05 | Gerir departamentos e associar utilizadores | Administrador |
 | RF06 | Gerir subsecções em vários níveis | Administrador, Editor |
-| RF07 | Publicar documentos públicos, privados ou restritos, com arquivo e substituição, sem transferir nem imprimir | Administrador, Editor |
+| RF07 | Publicar documentos públicos, privados ou restritos, com arquivo e substituição; a plataforma não disponibiliza ações de transferência ou impressão | Administrador, Editor |
 | RF08 | Pesquisar documentos e subsecções autorizados | Todos |
 | RF09 | Criar, assumir, transferir (opcional) e fechar tickets; estados Aberto/Pendente/Fechado; ticket fechado não se reabre | Todos, conforme o destinatário |
 | RF10 | Receber notificações no perfil | Todos |
@@ -495,7 +502,7 @@ O utilizador preenche o formulário, escolhe a quem se destina o pedido, descrev
 ### Interface
 
 - **Modo claro e modo escuro.**
-- Funciona em qualquer dispositivo com ecrã, do smartphone à TV, em navegadores recentes e de confiança (sem suporte para os antigos, como o Internet Explorer).
+- A meta é funcionar em ecrãs de diferentes dimensões, incluindo smartphones e televisores, usando navegadores recentes. O suporte a navegadores antigos, como o Internet Explorer, está excluído.
 - Datas no formato dd/mm/aaaa e hora de Lisboa.
 
 ### Heurísticas de Nielsen
@@ -538,7 +545,7 @@ A avaliação usará RNF-US-01 a RNF-US-03 como hipóteses de aceitação, compl
 - **Limite de tentativas de login** (*rate limiting*, por conta e por IP) e bloqueio da conta após 3 falhas (configurável), com aviso ao gestor.
 - **Recuperação de palavra-passe:** o formulário público tem limite de pedidos e dá sempre a mesma resposta, para não revelar que contas existem.
 - **Acesso por equipamento registado:** só os dispositivos registados no parque informático entram na plataforma (ver [Funcionalidades](#6-funcionalidades)). É uma camada adicional, e um IP pode ser falsificado dentro da rede, por isso não substitui o início de sessão.
-- **Documentos protegidos:** os ficheiros ficam em armazenamento privado (`storage/app/private`) e só são entregues por um controlador, depois de se verificar a classificação e as permissões de quem os pede.
+- **Documentos protegidos:** os ficheiros ficam em armazenamento privado (`storage/app/private`) e só são entregues por um controlador, depois de verificar a classificação e as permissões. A pré-visualização não impede que alguém copie o conteúdo por outros meios.
 - **Anexos de tickets:** tratados da mesma forma que os documentos (armazenamento privado, validação do tipo no servidor).
 - **Logótipo SVG:** é limpo de scripts ao ser carregado e servido apenas como imagem.
 - **Conteúdo privado e restrito:** o gestor não vê este conteúdo, porque não tem acesso a ficheiros ou pastas da empresa; não se pode autorizar a si próprio. Quem gere o servidor tem acesso técnico à base de dados e aos ficheiros, por isso esta é uma regra da aplicação e não uma proteção total. A cifragem do conteúdo restrito fica para uma versão futura.
@@ -571,7 +578,7 @@ O BusiForm instala-se como o WordPress: descarrega-se o ZIP, descompacta-se, e o
 - Limites do PHP ajustados aos ficheiros grandes: `upload_max_filesize` e `post_max_size` (e os tempos limite do servidor web), de acordo com o tamanho máximo configurado
 - MySQL (o utilizador usado no assistente precisa de permissão para criar bases de dados, se esta ainda não existir)
 - Servidor web (Apache ou Nginx) a apontar para a pasta `public/`, em Windows ou Linux
-- Um navegador web (computador, tablet ou smartphone)
+- Um navegador web recente (computador, tablet ou smartphone)
 - Para as cópias de segurança automáticas, uma tarefa agendada do sistema (cron no Linux, Agendador de Tarefas no Windows) que execute `php artisan schedule:run` todos os minutos
 - IP fixo por dispositivo (reserva no DHCP, ou atribuído sempre igual pela VPN no acesso remoto) para os equipamentos registados
 
@@ -643,39 +650,64 @@ Cada nova versão é entregue como um ZIP. Para atualizar, faz-se uma cópia de 
 
 ## 10. Organização do código
 
-Cada tabela tem o seu modelo, e cada funcionalidade tem o seu controlador.
+Esta secção descreve a estrutura atual e a direção prevista. Os modelos e relações abaixo formam a base do domínio; os controladores continuam a ser pontos de entrada em desenvolvimento e ainda precisam de validação, autorização e respostas de interface. A migração inicial cria o esquema de base de dados completo para os módulos planeados.
 
-| Funcionalidade | Modelo | Controlador |
+### Modelos e relações principais
+
+Usar nomes de classe no singular e em português. Adotar `Subsecao` como nome único (em vez de misturar `Seccao` e `Subseccao`) e mapear explicitamente nomes de tabelas quando a convenção plural do Laravel não produzir o nome pretendido.
+
+| Área | Modelos | Relações e responsabilidade |
 |---|---|---|
-| Instalação e atualização | — | `InstalacaoController` |
-| Login / logout | — | `AuthController` |
-| Utilizadores | `Utilizador` | `UtilizadorController` |
-| Pedidos de edição de perfil | `PedidoPerfil` | `PedidoPerfilController` |
-| Departamentos | `Departamento` | `DepartamentoController` |
-| Subsecções (com subsecção-pai, vários níveis) | `Seccao` | `SeccaoController` |
-| Documentos e arquivo | `Documento` | `DocumentoController` |
-| Autorizações de acesso (documentos e subsecções restritos) | `Autorizacao` | `AutorizacaoController` |
-| Políticas da empresa | `Politica` | `PoliticaController` |
-| Pedidos de suporte | `Ticket`, `TicketMensagem`, `Anexo` | `TicketController` |
-| Parque informático | `Equipamento`, `TipoEquipamento` | `EquipamentoController` |
-| Dispositivos por registar | `Dispositivo` | `DispositivoController` |
-| Memorandos | `Memorando`, `RamoMemorando` | `MemorandoController` |
-| Notificações | `Notificacao` | `NotificacaoController` |
-| Pesquisa | — | `PesquisaController` |
-| Auditoria | `RegistoAuditoria` | `AuditoriaController` |
-| Configuração do site | `Configuracao` | `ConfiguracaoController` |
-| Cópias de segurança | `CopiaSeguranca` | `CopiaSegurancaController` |
+| Identidade | `Utilizador`, `PedidoPerfil` | Utilizador pertence a `Departamento` (exceto Gestor); pedidos de alteração guardam valores propostos, autor, estado, aprovador e datas. |
+| Organização | `Departamento`, `Subsecao` | Departamento tem utilizadores e secções; `Subsecao` pertence a departamento e pode ter uma secção-pai (`parent_id`). |
+| Conteúdo | `Documento`, `Autorizacao`, `Politica` | Documento pertence a uma secção e tem autor, classificação, metadados e referência de armazenamento; autorizações associam utilizadores ou departamentos ao recurso; política tem âmbito e estado próprios. |
+| Suporte | `Ticket`, `TicketMensagem`, `Anexo` | Ticket tem autor, destinatário, estado e, opcionalmente, equipamento; mensagens pertencem ao ticket e anexos pertencem à mensagem ou ao ticket. |
+| Equipamentos | `TipoEquipamento`, `Equipamento`, `Dispositivo` | Tipo define equipamento individual ou partilhado; equipamento pode ter vários utilizadores e tickets; dispositivo representa uma origem/IP registado ou pendente de validação. |
+| Colaboração | `Memorando`, `ParticipanteMemorando`, `RamoMemorando` | Memorando tem autor e participantes; cada participante pode ter um ramo de sugestões. A versão final continua sob controlo do autor. |
+| Operação | `Notificacao`, `RegistoAuditoria`, `Configuracao`, `CopiaSeguranca` | Notificação pertence a utilizador; auditoria regista ator, ação, alvo e contexto; configuração guarda opções do site; cópia guarda metadados e resultado da operação. |
 
-As regras de "quem pode fazer o quê" ficam em *Policies*, uma por modelo.
+Relações muitos-para-muitos devem usar tabelas pivot explícitas quando guardarem atributos ou histórico: por exemplo, `equipamento_utilizador` para associação e datas, e `autorizacoes` para o âmbito e o alvo autorizado. Evitar guardar listas de IDs em texto/JSON quando forem necessárias consultas, integridade referencial ou revogação individual.
+
+### Controladores e responsabilidades
+
+| Controlador | Responsabilidade |
+|---|---|
+| `InstalacaoController`, `AtualizacaoController` | Assistente inicial e atualização; validar a chave, estado da instalação e pré-condições. |
+| `AuthController` | Login, logout e fluxo de autenticação; recuperação e reposição devem ter fluxos separados e limitados. |
+| `UtilizadorController`, `PedidoPerfilController` | Gestão de contas e pedidos de alteração/aprovação de perfil. |
+| `DepartamentoController`, `SubsecaoController` | Organização, hierarquia e associação de utilizadores. |
+| `DocumentoController`, `AutorizacaoController`, `PoliticaController` | Publicação, consulta protegida, classificação, permissões e arquivo. |
+| `TicketController`, `TicketMensagemController`, `AnexoController` | Ciclo do ticket, conversa e anexos; verificar autorização em cada operação. |
+| `TipoEquipamentoController`, `EquipamentoController`, `DispositivoController` | Tipos, inventário, associações e validação do dispositivo de origem. |
+| `MemorandoController`, `RamoMemorandoController` | Partilha, participantes, sugestões e fixação da versão final pelo autor. |
+| `NotificacaoController`, `PesquisaController` | Caixa de notificações e pesquisa limitada aos resultados autorizados. |
+| `AuditoriaController`, `ConfiguracaoController`, `CopiaSegurancaController` | Relatórios, personalização e gestão de cópias. |
+
+Os controladores devem coordenar pedidos HTTP, não concentrar regras de negócio extensas. Validar entradas com *Form Requests*, autorizar operações com *Policies* e extrair operações com vários passos para serviços de aplicação quando isso simplificar transações e tratamento de falhas. A pesquisa, os downloads/pré-visualizações e os relatórios também têm de aplicar autorização no servidor.
+
+### Migrações e integridade dos dados
+
+Criar migrações pequenas e reversíveis, ordenadas pelas dependências das chaves estrangeiras. A sequência sugerida é:
+
+1. **Identidade e organização:** departamentos; utilizadores; pedidos de perfil.
+2. **Estrutura e conteúdo:** subseções; documentos; autorizações; políticas.
+3. **Equipamentos:** tipos de equipamento; equipamentos; tabela pivot de utilizadores/equipamentos; dispositivos.
+4. **Suporte:** tickets; mensagens; anexos.
+5. **Colaboração:** memorandos; participantes; ramos.
+6. **Operação:** notificações; registos de auditoria; configurações; cópias de segurança.
+
+As chaves estrangeiras devem declarar a ação de remoção adequada ao histórico: usar `restrict`/`nullOnDelete` quando a eliminação do alvo não deve apagar registos de auditoria ou tickets; usar cascata apenas para dados dependentes sem valor histórico. Criar índices para email e nome de utilizador, estados, datas de criação, departamento, relações de autorização e campos usados na pesquisa. Restrições únicas devem refletir o âmbito real, como IP/dispositivo ou identificadores de equipamento.
+
+Não guardar ficheiros na base de dados: guardar caminho/chave privada, nome original, MIME validado, tamanho, hash, estado de análise e autor. Acesso ao ficheiro passa sempre por autorização antes da entrega. Para dados sensíveis, limitar o que entra em logs e auditoria.
 
 ### Convenções
 
-- O perfil do utilizador é guardado como *enum* (`gestor`, `administrador`, `editor`, `consultor`), e não como número.
-- Os estados do ticket também são um *enum* (`aberto`, `pendente`, `fechado`), tal como os do equipamento (`ativo`, `em_reparacao`, `em_armazem`, `abatido`).
-- Tabelas com histórico importante (utilizadores, departamentos, documentos, tickets, equipamentos) usam *soft delete*.
-- Os ficheiros nunca são servidos diretamente pelo servidor web.
-- Os textos da interface ficam em ficheiros de tradução (português e inglês por omissão), e não escritos diretamente nas páginas.
-- Interface em Blade com Tailwind e Alpine; testes com Pest.
+- Perfis e estados devem ter valores estáveis e validados pela aplicação. Preferir *PHP backed enums*; se a compatibilidade ou evolução do esquema tornar enums SQL rígidos, usar `string` com validação e índices. Definir estados para tickets, documentos, equipamentos, pedidos de perfil e dispositivos.
+- Aplicar `SoftDeletes` apenas a entidades que possam ser desativadas/restauradas; não usar soft delete como substituto de uma política de retenção ou anonimização.
+- Guardar datas em UTC e apresentar no fuso configurado da empresa (Lisboa por omissão).
+- Registos de auditoria são append-only e incluem ator, ação, alvo, data, IP/dispositivo quando aplicável e metadados mínimos; nunca incluir palavras-passe, tokens ou conteúdo integral de documentos/memorandos.
+- Usar transações para operações compostas, como publicar/substituir documento, transferir ticket e desativar utilizador.
+- Os ficheiros ficam em armazenamento privado; os textos da interface ficam nos ficheiros de tradução. Interface em Blade com Tailwind e Alpine; testes com Pest.
 
 ---
 

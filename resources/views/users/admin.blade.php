@@ -1,0 +1,5 @@
+@extends('layouts.app')
+@section('title', 'Gestão da empresa')
+@section('content')
+@include('users._dashboard', ['profile' => 'Administrador', 'heading' => 'Gestão da empresa', 'description' => 'Organiza departamentos e pessoas, publica políticas e acompanha a atividade da empresa.', 'areas' => [['title' => 'Departamentos', 'description' => 'Organizar departamentos e respetivos colaboradores.', 'url' => '/departamentos', 'icon' => '⌘'], ['title' => 'Utilizadores', 'description' => 'Criar contas, atribuir perfis e tratar pedidos de alteração.', 'url' => '/utilizadores', 'icon' => '♙'], ['title' => 'Documentos', 'description' => 'Publicar, classificar e arquivar documentos.', 'url' => '/documentos', 'icon' => '▤'], ['title' => 'Políticas', 'description' => 'Publicar políticas gerais e departamentais.', 'url' => '/politicas', 'icon' => '◫'], ['title' => 'Pedidos de suporte', 'description' => 'Acompanhar estados e pedidos destinados à administração.', 'url' => '/tickets', 'icon' => '◷'], ['title' => 'Auditoria', 'description' => 'Consultar atividade dos departamentos e relatórios.', 'url' => '/auditoria', 'icon' => '◎']]])
+@endsection

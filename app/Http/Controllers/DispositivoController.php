@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Dispositivo;
 use Illuminate\Http\Request;
 
-class DispositivoController
+class DispositivoController extends Controller
 {
     /**
      * Display a listing of the resource.

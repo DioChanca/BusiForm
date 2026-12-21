@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Utilizador;
 use Illuminate\Http\Request;
 
-class UtilizadorController
+class UtilizadorController extends Controller
 {
     /**
      * Display a listing of the resource.

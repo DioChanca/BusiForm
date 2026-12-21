@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Documento;
 use Illuminate\Http\Request;
 
-class DocumentoController
+class DocumentoController extends Controller
 {
     /**
      * Display a listing of the resource.

@@ -4,7 +4,7 @@ namespace App\Http\Middleware;
 
 use Closure;
 use Illuminate\Http\Request;
-use App\Models\User;
+use App\Models\Utilizador;
 use Illuminate\Support\Facades\Schema;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -13,8 +13,8 @@ class EnsureInstalled
     public function handle(Request $request, Closure $next): Response
     {
         try {
-            // Verifica se a tabela 'users' existe e se já existe algum utilizador
-            $isInstalled = Schema::hasTable('users') && User::count() > 0;
+            // A instalação fica concluída quando existe pelo menos uma conta local.
+            $isInstalled = Schema::hasTable('utilizadores') && Utilizador::query()->exists();
 
             // Se NÃO estiver instalado e NÃO estivermos na rota de instalação, redireciona para /install
             if (!$isInstalled && !$request->is('install*')) {

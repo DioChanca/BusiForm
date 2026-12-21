@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Subseccao;
 use Illuminate\Http\Request;
 
-class SubseccaoController
+class SubseccaoController extends Controller
 {
     /**
      * Display a listing of the resource.
