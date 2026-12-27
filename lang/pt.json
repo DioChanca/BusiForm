@@ -1,0 +1,15 @@
+{
+    "Showing": "A mostrar",
+    "to": "a",
+    "of": "de",
+    "results": "resultados",
+    "Pagination Navigation": "Navegação entre páginas",
+    "Go to page :page": "Ir para a página :page",
+    "Forbidden": "Não tens permissão para abrir esta página",
+    "This action is unauthorized.": "Não tens permissão para esta ação.",
+    "Not Found": "Página não encontrada",
+    "Page Expired": "A página expirou. Volta atrás e tenta de novo.",
+    "Server Error": "Erro no servidor",
+    "(and :count more error)": "(e mais :count erro)",
+    "(and :count more errors)": "(e mais :count erros)"
+}

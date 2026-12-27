@@ -1,0 +1,32 @@
+# Segredos e configuração desta máquina
+.env
+.env.backup
+.env.production
+/auth.json
+
+# Bibliotecas: instalam-se com "composer install" e "npm install"
+/vendor
+/node_modules
+
+# Gerado pelo Vite, pelo PHPUnit e pelo Laravel
+/public/build
+/public/hot
+/public/fonts-manifest.dev.json
+/public/storage
+/.phpunit.cache
+.phpunit.result.cache
+/storage/*.key
+/storage/pail
+*.log
+
+# Ficheiros enviados e cópias de segurança
+/storage/app/private/*
+!/storage/app/private/.gitignore
+/storage/app/copias
+
+# Editor e sistema
+/.claude
+/.idea
+/.vscode
+.DS_Store
+Thumbs.db

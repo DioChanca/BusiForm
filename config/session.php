@@ -32,7 +32,7 @@ return [
     |
     */
 
-    'lifetime' => (int) env('SESSION_LIFETIME', 120),
+    'lifetime' => 60, // Regra do BusiForm: termina após 1h de inatividade.
 
     'expire_on_close' => env('SESSION_EXPIRE_ON_CLOSE', false),
 

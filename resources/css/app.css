@@ -1,8 +1,29 @@
 @import 'tailwindcss';
 
+/* O vendor está no .gitignore, que o Tailwind respeita: a paginação tem de ser indicada. */
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+
+/* Letras guardadas no projeto (licença OFL em resources/fonts): o site não depende da internet. */
+@font-face { font-family: 'DM Sans'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('../fonts/dm-sans-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'DM Sans'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('../fonts/dm-sans-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Manrope'; font-style: normal; font-weight: 500 800; font-display: swap; src: url('../fonts/manrope-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Manrope'; font-style: normal; font-weight: 500 800; font-display: swap; src: url('../fonts/manrope-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
 @theme {
     --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
     --font-display: 'Manrope', 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+    --color-teal-50: #eff7ff;
+    --color-teal-100: #dceeff;
+    --color-teal-200: #b9ddff;
+    --color-teal-300: #83c4ff;
+    --color-teal-400: #48a8fa;
+    --color-teal-500: #1687ed;
+    --color-teal-600: #0876d1;
+    --color-teal-700: #0758a3;
+    --color-teal-800: #083d79;
+    --color-teal-900: #073268;
+    --color-teal-950: #05234c;
+    --color-brand-orange: #ff7900;
 }
 
 html {
@@ -10,5 +31,16 @@ html {
 }
 
 ::selection {
-    background: rgb(13 148 136 / 18%);
+    background: rgb(22 135 237 / 18%);
 }
+
+/* Texto escrito no editor visual (o Tailwind retira os estilos de origem). */
+.texto-rico { overflow-wrap: anywhere; }
+.texto-rico > * + *, .texto-rico blockquote > * + * { margin-top: .75rem; }
+.texto-rico h2 { font-family: var(--font-display); font-size: 1.25rem; font-weight: 800; line-height: 1.4; }
+.texto-rico h3 { font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; line-height: 1.4; }
+.texto-rico ul { list-style: disc; padding-left: 1.5rem; }
+.texto-rico ol { list-style: decimal; padding-left: 1.5rem; }
+.texto-rico a { color: var(--color-teal-700); font-weight: 600; text-decoration: underline; }
+.texto-rico blockquote { border-left: 3px solid var(--color-teal-200); padding-left: 1rem; color: #475569; }
+.texto-rico img { display: inline-block; max-width: 100%; height: auto; border-radius: .75rem; }
