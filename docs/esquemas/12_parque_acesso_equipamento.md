@@ -18,4 +18,4 @@ flowchart TD
     I --> J[Notificar Gestor para validar/registar dispositivo]
 ```
 
-O controlo vem desligado e é o gestor que o ativa. Os pedidos feitos no próprio servidor são sempre aceites. Os proxies de confiança estão por configurar. Se o IP mudar, o acesso é recusado até o gestor atualizar o registo.
+O controlo vem desligado e é o gestor que o ativa. Os pedidos feitos no próprio servidor são sempre aceites. Atrás de um proxy, é preciso definir `TRUSTED_PROXIES` (ver [Produção](../plano-tecnico.md#produção)). Se o IP mudar, o acesso é recusado até o gestor atualizar o registo.

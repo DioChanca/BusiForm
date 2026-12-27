@@ -66,6 +66,7 @@ php artisan view:cache
 Antes de publicar:
 
 - No `.env`: `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL` com o endereço real e `SESSION_SECURE_COOKIE=true`.
+- Se o HTTPS for tratado por um proxy (por exemplo, no Railway), acrescentar `TRUSTED_PROXIES=REMOTE_ADDR`. Não usar `*`, que deixaria falsificar o IP.
 - Ligar o **OPcache** no PHP: numa medição local, o login passou de cerca de 240 ms para 25 ms.
 - Ativar a compressão (gzip) no servidor web.
 - Criar a tarefa agendada e fazer uma cópia de segurança manual para confirmar que funciona.
@@ -177,7 +178,7 @@ Legenda: ✅ feita · 🟡 feita em parte · o detalhe está em [Estado dos requ
 | **5. Suporte e notificações** | ✅ | Formulário, conversa, destinatários, estados (aberto, pendente, fechado), data limite e urgência, anexos de imagem, assumir e transferir tickets, recuperação de palavra-passe por ticket, centro de notificações |
 | **6. Personalização e entrega** | 🟡 Faltam o modo escuro, os dados de demonstração, a página de atualização e o ZIP | Nome, logótipo, ícone e cores, modo claro e escuro, página de privacidade, cópias de segurança (automáticas e manuais), dados de demonstração, testes das *Policies* e dos fluxos principais, página de atualização, criação do ZIP com dependências e ficheiros compilados, guia de produção e de cópias de segurança |
 | **7. Parque informático** | ✅ Com reparações e faturas | CRUD de equipamentos (marca, modelo, nº de série, IP fixo, estado), tipos definidos pelo gestor (de pessoa ou de departamento), associação de utilizadores, ligação dos tickets aos equipamentos ("O meu equipamento") |
-| **8. Acesso por equipamento** | 🟡 Faltam os proxies de confiança | Verificação do IP fixo no login (com proxies de confiança), pedidos do próprio servidor sempre aceites, aviso ao gestor e associação do equipamento a um utilizador |
+| **8. Acesso por equipamento** | 🟡 Falta testar atrás de um proxy real | Verificação do IP fixo no login (com proxies de confiança), pedidos do próprio servidor sempre aceites, aviso ao gestor e associação do equipamento a um utilizador |
 | **9. Políticas da empresa** | 🟡 Só em texto, sem ficheiro | Secção própria, texto ou documento, públicas e restritas por departamento, página inicial, notificação de atualização |
 | **10. Memorandos** | 🟡 Falta exportar os de quem sai | Memorandos privados e restritos (primeiro simples, depois com ramos e versão final), pesquisa própria, notificações de partilha |
 | **11. Auditoria** | ✅ | Relatórios em dashboard (HTML e PDF) criados quando o administrador quiser, com base nos registos guardados na base de dados |

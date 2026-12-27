@@ -68,7 +68,7 @@ As metas de usabilidade (RNF-US-01 a 03) ainda não foram testadas com pessoas.
 ## Previsto nos documentos e ainda por fazer
 
 - **Contas:** validade das palavras-passe definida pela administração; anonimizar contas; exportar os memorandos de quem sai.
-- **Segurança:** limite de pedidos por IP no login e na recuperação; proxies de confiança, necessários para o controlo por IP atrás de um proxy.
+- **Segurança:** limite de pedidos por IP no login e na recuperação; testar o controlo por IP atrás de um proxy real (`TRUSTED_PROXIES`).
 - **Documentos:** vídeos colocados diretamente numa pasta do servidor; políticas em ficheiro.
 - **Interface:** modo escuro; mais do que uma cor personalizável.
 - **Instalação:** chave de instalação, página de atualização, dados de demonstração e ZIP.

@@ -228,7 +228,7 @@ Esta camada é adicional ao início de sessão e vem **desligada**: o gestor ati
 - **Aprovado e associado à pessoa, ou a todo o seu departamento:** entra normalmente.
 - **Não registado:** o acesso é recusado, o dispositivo fica registado como pendente e o gestor é avisado uma vez. Para o aprovar, o gestor escolhe o equipamento a que pertence.
 - **Acesso pendente:** o utilizador vê que o seu equipamento está à espera de aprovação.
-- **Reconhecimento:** faz-se pelo **IP fixo de cada dispositivo**, registado no parque informático (reservado no router ou no DHCP, ou atribuído sempre igual pela VPN no acesso remoto). O IP fica registado na auditoria. *Por fazer: configurar proxies de confiança; até lá, atrás de um proxy, o site vê o IP do proxy.*
+- **Reconhecimento:** faz-se pelo **IP fixo de cada dispositivo**, registado no parque informático (reservado no router ou no DHCP, ou atribuído sempre igual pela VPN no acesso remoto). O IP fica registado na auditoria. Atrás de um proxy, é preciso definir `TRUSTED_PROXIES`; sem isso, o site vê o IP do proxy. *Por fazer: testar com um proxy real.*
 - **Equipamento do gestor:** o assistente de instalação não regista nenhum equipamento. O BusiForm fica instalado no servidor da empresa, ao qual todos acedem, e os pedidos feitos a partir do próprio servidor são sempre aceites, para o gestor nunca ficar sem acesso.
 
 ### Departamentos e subsecções
