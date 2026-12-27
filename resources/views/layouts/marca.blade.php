@@ -1,21 +1,4 @@
-<!--
-
-      /\       \\       //       /\
-     /  \       \\_____//       /  \
-    /    \     /  o   o  \     /    \
-   /      \   (    ' '    )   /      \
-  /   /\   \   \ vVvVvVv /   /   /\   \
- /   /  \   \   \_______/   /   /  \   \
-/___/    \   \   | === |   /   /    \___\
-          \   \_/ ===== \_/   /
-           \___/ ======= \___/
-              |   Diogo   |
-              |  Chança   |
-             /|  =======  |\
-            / |   =====   | \
-           (  /\_________/\  )
-           /_/_/_)     (_\_\_\
--->
+@include('layouts.assinatura')
 <link rel="icon" href="{{ $site['icone'] ? route('site.marca', ['tipo' => 'icone', 'v' => md5($site['icone'])]) : asset('icone.ico') }}">
 @if ($site['cor'])
 <style>
